@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Fun Zone 🎉🎉</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100%;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 3.5rem;
+            color: #ff6b6b;
+            text-shadow: 3px 3px 0px #fff;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            color: #4ecdc4;
+            text-shadow: 2px 2px 0px #fff;
+            margin-bottom: 20px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .game-box {
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 4px solid transparent;
+            color: white;
+            font-weight: bold;
+        }
+
+        .game-box:nth-child(1) {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .game-box:nth-child(2) {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .game-box:nth-child(3) {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .game-box:nth-child(4) {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .game-box:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border-color: #fff;
+        }
+
+        .game-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .game-title {
+            font-size: 1.5rem;
+            color: white;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .game-description {
+            color: rgba(255,255,255,0.9);
+            font-size: 1rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .credits {
+            text-align: center;
+            background: rgba(255,255,255,0.9);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .credits h3 {
+            color: #ff6b6b;
+            margin-bottom: 10px;
+        }
+
+        .credits p {
+            color: #333;
+            margin: 5px 0;
+        }
+
+        .game-screen {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #ff6b6b;
+        }
+
+        .back-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #ff5252;
+            transform: scale(1.05);
+        }
+
+        .question-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .question-image {
+            width: 200px;
+            height: 200px;
+            background: #f0f0f0;
+            border-radius: 15px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            border: 3px solid #ddd;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .option-btn {
+            background: #4ecdc4;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .option-btn:hover {
+            background: #45b7aa;
+            transform: scale(1.05);
+        }
+
+        .option-btn.correct {
+            background: #4caf50;
+        }
+
+        .option-btn.incorrect {
+            background: #f44336;
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #333;
+            margin: 20px 0;
+        }
+
+        .final-score {
+            text-align: center;
+            background: linear-gradient(135deg, #4caf50, #45a049);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+
+        .final-score h2 {
+            margin: 0 0 10px 0;
+            font-size: 2.5rem;
+        }
+
+        .matching-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .column-header {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255, 107, 107, 0.1);
+            border-radius: 15px;
+        }
+
+        .words-column, .images-column {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .word-item {
+            background: #4ecdc4;
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .image-item {
+            background: #ff9a9e;
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 3rem;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .word-item:hover, .image-item:hover {
+            transform: scale(1.05);
+        }
+
+        .word-item.selected {
+            border-color: #ff6b6b;
+            background: #ff6b6b;
+        }
+
+        .image-item.matched {
+            background: #4caf50;
+        }
+
+        .word-item.matched {
+            background: #4caf50;
+        }
+
+        .scramble-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .scrambled-word {
+            font-size: 2rem;
+            color: #ff6b6b;
+            text-align: center;
+            margin: 20px 0;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .word-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.5rem;
+            border: 3px solid #4ecdc4;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .submit-btn {
+            background: #4ecdc4;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: bold;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #45b7aa;
+        }
+
+        .result-message {
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 15px 0;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .result-message.correct {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .result-message.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: #4ecdc4;
+            border-radius: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .memory-card:hover {
+            transform: scale(1.05);
+        }
+
+        .memory-card.flipped {
+            background: white;
+            color: #333;
+            border-color: #4ecdc4;
+        }
+
+        .memory-card.matched {
+            background: #4caf50;
+            color: white;
+        }
+
+        .next-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 20px auto;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .next-btn:hover {
+            background: #ff5252;
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .matching-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="main-screen">
+            <div class="header">
+                <div class="logo">English Fun Zone 🎉🎉</div>
+                <div class="subtitle">Learn English the Fun Way!</div>
+            </div>
+
+            <div class="games-grid">
+                <div class="game-box" onclick="startGame('quiz')">
+                    <div class="game-icon">🧠</div>
+                    <div class="game-title">Multiple Choice Quiz</div>
+                    <div class="game-description">Answer questions by choosing the right option!</div>
+                </div>
+
+                <div class="game-box" onclick="startGame('matching')">
+                    <div class="game-icon">🔗</div>
+                    <div class="game-title">Matching Game</div>
+                    <div class="game-description">Match words with their pictures!</div>
+                </div>
+
+                <div class="game-box" onclick="startGame('scramble')">
+                    <div class="game-icon">🔤</div>
+                    <div class="game-title">Word Scramble</div>
+                    <div class="game-description">Unscramble the letters to form words!</div>
+                </div>
+
+                <div class="game-box" onclick="startGame('memory')">
+                    <div class="game-icon">🃏</div>
+                    <div class="game-title">Memory Card Game</div>
+                    <div class="game-description">Find matching pairs of cards!</div>
+                </div>
+            </div>
+
+            <div class="credits">
+                <h3>Students' Project</h3>
+                <p><strong>Created by:</strong></p>
+                <p>Wasayf Al Dawsari • Nouf Al Dawsari • Bayan Al Dawsari</p>
+                <p>Waad Al Dawsari • Wadha Al Hammami • Renad Al Hammami</p>
+            </div>
+        </div>
+
+        <!-- Quiz Game -->
+        <div id="quiz-screen" class="game-screen">
+            <div class="game-header">
+                <h2>Multiple Choice Quiz</h2>
+                <button class="back-btn" onclick="goHome()">← Back to Home</button>
+            </div>
+            <div class="score-display">Question <span id="quiz-current">1</span> of 10 | Score: <span id="quiz-score">0</span>/10</div>
+            <div class="question-container">
+                <div class="question-image" id="quiz-image">🍎</div>
+                <div class="options-grid" id="quiz-options"></div>
+            </div>
+            <div id="quiz-final" style="display: none;"></div>
+        </div>
+
+        <!-- Matching Game -->
+        <div id="matching-screen" class="game-screen">
+            <div class="game-header">
+                <h2>Matching Game</h2>
+                <button class="back-btn" onclick="goHome()">← Back to Home</button>
+            </div>
+            <div class="score-display">Matches: <span id="matching-score">0</span>/10</div>
+            <div class="matching-container">
+                <div class="words-column">
+                    <div class="column-header">📝 Words</div>
+                    <div id="words-list"></div>
+                </div>
+                <div class="images-column">
+                    <div class="column-header">🖼️ Pictures</div>
+                    <div id="images-list"></div>
+                </div>
+            </div>
+            <div id="matching-final" style="display: none;"></div>
+        </div>
+
+        <!-- Word Scramble Game -->
+        <div id="scramble-screen" class="game-screen">
+            <div class="game-header">
+                <h2>Word Scramble</h2>
+                <button class="back-btn" onclick="goHome()">← Back to Home</button>
+            </div>
+            <div class="score-display">Word <span id="scramble-current">1</span> of 10 | Score: <span id="scramble-score">0</span>/10</div>
+            <div class="scramble-container">
+                <div class="scrambled-word" id="scrambled-display"></div>
+                <input type="text" class="word-input" id="word-input" placeholder="Type the correct word here...">
+                <button class="submit-btn" onclick="checkScrambleAnswer()">Submit Answer</button>
+                <div id="scramble-result"></div>
+                <button class="next-btn" id="scramble-next" onclick="nextScrambleWord()" style="display: none;">Next Word</button>
+            </div>
+            <div id="scramble-final" style="display: none;"></div>
+        </div>
+
+        <!-- Memory Card Game -->
+        <div id="memory-screen" class="game-screen">
+            <div class="game-header">
+                <h2>Memory Card Game</h2>
+                <button class="back-btn" onclick="goHome()">← Back to Home</button>
+            </div>
+            <div class="score-display">Pairs Found: <span id="memory-score">0</span>/10 | Attempts: <span id="memory-attempts">0</span></div>
+            <div class="memory-grid" id="memory-grid"></div>
+            <div id="memory-final" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        // Game data
+        const quizData = [
+            { image: '🍎', options: ['Apple', 'Orange', 'Banana', 'Grape'], correct: 0 },
+            { image: '🐱', options: ['Dog', 'Cat', 'Bird', 'Fish'], correct: 1 },
+            { image: '🚗', options: ['Bike', 'Train', 'Car', 'Plane'], correct: 2 },
+            { image: '🌞', options: ['Moon', 'Star', 'Cloud', 'Sun'], correct: 3 },
+            { image: '📚', options: ['Book', 'Pen', 'Paper', 'Desk'], correct: 0 },
+            { image: '🏠', options: ['School', 'House', 'Store', 'Park'], correct: 1 },
+            { image: '🌸', options: ['Tree', 'Grass', 'Flower', 'Leaf'], correct: 2 },
+            { image: '⚽', options: ['Tennis', 'Golf', 'Swimming', 'Football'], correct: 3 },
+            { image: '🎂', options: ['Cake', 'Bread', 'Cookie', 'Pizza'], correct: 0 },
+            { image: '🌊', options: ['Fire', 'Water', 'Air', 'Earth'], correct: 1 }
+        ];
+
+        const matchingData = [
+            { word: 'Dog', image: '🐕' },
+            { word: 'Tree', image: '🌳' },
+            { word: 'Heart', image: '❤️' },
+            { word: 'Star', image: '⭐' },
+            { word: 'Fish', image: '🐟' },
+            { word: 'Moon', image: '🌙' },
+            { word: 'Fire', image: '🔥' },
+            { word: 'Snow', image: '❄️' },
+            { word: 'Music', image: '🎵' },
+            { word: 'Gift', image: '🎁' }
+        ];
+
+        const scrambleWords = [
+            { word: 'HAPPY', scrambled: 'PPYHA' },
+            { word: 'SMILE', scrambled: 'LIMES' },
+            { word: 'FRIEND', scrambled: 'DERFIN' },
+            { word: 'SCHOOL', scrambled: 'LOOHCS' },
+            { word: 'FAMILY', scrambled: 'LYIMAF' },
+            { word: 'GARDEN', scrambled: 'NEDRAG' },
+            { word: 'RAINBOW', scrambled: 'WOBIARN' },
+            { word: 'BUTTERFLY', scrambled: 'FLYTERTUB' },
+            { word: 'SUNSHINE', scrambled: 'HINESUNS' },
+            { word: 'ELEPHANT', scrambled: 'PHANTELE' }
+        ];
+
+        const memoryCards = ['🍎', '🐱', '🚗', '🌞', '📚', '🏠', '🌸', '⚽', '🎂', '🌊'];
+
+        // Game state
+        let currentGame = '';
+        let quizCurrentQuestion = 0;
+        let quizScore = 0;
+        let matchingScore = 0;
+        let selectedWord = null;
+        let scrambleCurrentWord = 0;
+        let scrambleScore = 0;
+        let memoryScore = 0;
+        let memoryAttempts = 0;
+        let flippedCards = [];
+        let memoryGameCards = [];
+
+        function startGame(gameType) {
+            document.getElementById('main-screen').style.display = 'none';
+            currentGame = gameType;
+            
+            if (gameType === 'quiz') {
+                startQuiz();
+            } else if (gameType === 'matching') {
+                startMatching();
+            } else if (gameType === 'scramble') {
+                startScramble();
+            } else if (gameType === 'memory') {
+                startMemory();
+            }
+        }
+
+        function goHome() {
+            document.querySelectorAll('.game-screen').forEach(screen => {
+                screen.style.display = 'none';
+            });
+            document.getElementById('main-screen').style.display = 'block';
+            resetGames();
+        }
+
+        function resetGames() {
+            quizCurrentQuestion = 0;
+            quizScore = 0;
+            matchingScore = 0;
+            selectedWord = null;
+            scrambleCurrentWord = 0;
+            scrambleScore = 0;
+            memoryScore = 0;
+            memoryAttempts = 0;
+            flippedCards = [];
+        }
+
+        // Quiz Game Functions
+        function startQuiz() {
+            document.getElementById('quiz-screen').style.display = 'block';
+            quizCurrentQuestion = 0;
+            quizScore = 0;
+            showQuizQuestion();
+        }
+
+        function showQuizQuestion() {
+            if (quizCurrentQuestion >= quizData.length) {
+                showQuizFinal();
+                return;
+            }
+
+            const question = quizData[quizCurrentQuestion];
+            document.getElementById('quiz-current').textContent = quizCurrentQuestion + 1;
+            document.getElementById('quiz-score').textContent = quizScore;
+            document.getElementById('quiz-image').textContent = question.image;
+            
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'option-btn';
+                button.textContent = option;
+                button.onclick = () => selectQuizAnswer(index);
+                optionsContainer.appendChild(button);
+            });
+
+            document.getElementById('quiz-final').style.display = 'none';
+        }
+
+        function selectQuizAnswer(selectedIndex) {
+            const question = quizData[quizCurrentQuestion];
+            const buttons = document.querySelectorAll('#quiz-options .option-btn');
+            
+            buttons.forEach((button, index) => {
+                button.disabled = true;
+                if (index === question.correct) {
+                    button.classList.add('correct');
+                } else if (index === selectedIndex && index !== question.correct) {
+                    button.classList.add('incorrect');
+                }
+            });
+
+            if (selectedIndex === question.correct) {
+                quizScore++;
+            }
+
+            setTimeout(() => {
+                quizCurrentQuestion++;
+                showQuizQuestion();
+            }, 1500);
+        }
+
+        function showQuizFinal() {
+            document.getElementById('quiz-final').innerHTML = `
+                <div class="final-score">
+                    <h2>🎉 Quiz Complete! 🎉</h2>
+                    <p>Your Score: ${quizScore}/10</p>
+                    <p>${quizScore >= 7 ? 'Excellent work!' : quizScore >= 5 ? 'Good job!' : 'Keep practicing!'}</p>
+                </div>
+            `;
+            document.getElementById('quiz-final').style.display = 'block';
+        }
+
+        // Matching Game Functions
+        function startMatching() {
+            document.getElementById('matching-screen').style.display = 'block';
+            matchingScore = 0;
+            selectedWord = null;
+            setupMatching();
+        }
+
+        function setupMatching() {
+            const wordsList = document.getElementById('words-list');
+            const imagesList = document.getElementById('images-list');
+            
+            wordsList.innerHTML = '';
+            imagesList.innerHTML = '';
+            
+            // Shuffle arrays
+            const shuffledWords = [...matchingData].sort(() => Math.random() - 0.5);
+            const shuffledImages = [...matchingData].sort(() => Math.random() - 0.5);
+            
+            shuffledWords.forEach((item, index) => {
+                const wordDiv = document.createElement('div');
+                wordDiv.className = 'word-item';
+                wordDiv.textContent = item.word;
+                wordDiv.onclick = () => selectWord(item.word, wordDiv);
+                wordsList.appendChild(wordDiv);
+            });
+            
+            shuffledImages.forEach((item, index) => {
+                const imageDiv = document.createElement('div');
+                imageDiv.className = 'image-item';
+                imageDiv.textContent = item.image;
+                imageDiv.onclick = () => selectImage(item.word, imageDiv);
+                imagesList.appendChild(imageDiv);
+            });
+        }
+
+        function selectWord(word, element) {
+            if (element.classList.contains('matched')) return;
+            
+            document.querySelectorAll('.word-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            
+            selectedWord = word;
+            element.classList.add('selected');
+        }
+
+        function selectImage(word, element) {
+            if (element.classList.contains('matched') || !selectedWord) return;
+            
+            if (selectedWord === word) {
+                // Correct match
+                element.classList.add('matched');
+                document.querySelector(`.word-item.selected`).classList.add('matched');
+                matchingScore++;
+                document.getElementById('matching-score').textContent = matchingScore;
+                selectedWord = null;
+                
+                if (matchingScore === 10) {
+                    setTimeout(showMatchingFinal, 500);
+                }
+            } else {
+                // Wrong match - briefly highlight
+                element.style.background = '#f44336';
+                setTimeout(() => {
+                    element.style.background = '#ff9a9e';
+                }, 500);
+            }
+        }
+
+        function showMatchingFinal() {
+            document.getElementById('matching-final').innerHTML = `
+                <div class="final-score">
+                    <h2>🎉 Matching Complete! 🎉</h2>
+                    <p>You matched all 10 pairs!</p>
+                    <p>Great job learning new words!</p>
+                </div>
+            `;
+            document.getElementById('matching-final').style.display = 'block';
+        }
+
+        // Word Scramble Functions
+        function startScramble() {
+            document.getElementById('scramble-screen').style.display = 'block';
+            scrambleCurrentWord = 0;
+            scrambleScore = 0;
+            showScrambleWord();
+        }
+
+        function showScrambleWord() {
+            if (scrambleCurrentWord >= scrambleWords.length) {
+                showScrambleFinal();
+                return;
+            }
+
+            const wordData = scrambleWords[scrambleCurrentWord];
+            document.getElementById('scramble-current').textContent = scrambleCurrentWord + 1;
+            document.getElementById('scramble-score').textContent = scrambleScore;
+            document.getElementById('scrambled-display').textContent = wordData.scrambled;
+            document.getElementById('word-input').value = '';
+            document.getElementById('word-input').disabled = false;
+            document.getElementById('scramble-result').innerHTML = '';
+            document.getElementById('scramble-next').style.display = 'none';
+            document.getElementById('scramble-final').style.display = 'none';
+        }
+
+        function checkScrambleAnswer() {
+            const userAnswer = document.getElementById('word-input').value.toUpperCase().trim();
+            const correctAnswer = scrambleWords[scrambleCurrentWord].word;
+            const resultDiv = document.getElementById('scramble-result');
+            
+            document.getElementById('word-input').disabled = true;
+            
+            if (userAnswer === correctAnswer) {
+                scrambleScore++;
+                resultDiv.innerHTML = '<div class="result-message correct">✅ Correct! Well done!</div>';
+            } else {
+                resultDiv.innerHTML = `<div class="result-message incorrect">❌ Incorrect. The answer was: ${correctAnswer}</div>`;
+            }
+            
+            document.getElementById('scramble-next').style.display = 'block';
+        }
+
+        function nextScrambleWord() {
+            scrambleCurrentWord++;
+            showScrambleWord();
+        }
+
+        function showScrambleFinal() {
+            document.getElementById('scramble-final').innerHTML = `
+                <div class="final-score">
+                    <h2>🎉 Word Scramble Complete! 🎉</h2>
+                    <p>Your Score: ${scrambleScore}/10</p>
+                    <p>${scrambleScore >= 7 ? 'Amazing word skills!' : scrambleScore >= 5 ? 'Good work!' : 'Keep practicing!'}</p>
+                </div>
+            `;
+            document.getElementById('scramble-final').style.display = 'block';
+        }
+
+        // Memory Card Game Functions
+        function startMemory() {
+            document.getElementById('memory-screen').style.display = 'block';
+            memoryScore = 0;
+            memoryAttempts = 0;
+            flippedCards = [];
+            setupMemoryGame();
+        }
+
+        function setupMemoryGame() {
+            const grid = document.getElementById('memory-grid');
+            grid.innerHTML = '';
+            
+            // Create pairs and shuffle
+            memoryGameCards = [...memoryCards, ...memoryCards].sort(() => Math.random() - 0.5);
+            
+            memoryGameCards.forEach((card, index) => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'memory-card';
+                cardElement.textContent = '?';
+                cardElement.onclick = () => flipCard(index, cardElement);
+                cardElement.dataset.value = card;
+                cardElement.dataset.index = index;
+                grid.appendChild(cardElement);
+            });
+            
+            updateMemoryScore();
+        }
+
+        function flipCard(index, element) {
+            if (flippedCards.length >= 2 || element.classList.contains('flipped') || element.classList.contains('matched')) {
+                return;
+            }
+            
+            element.classList.add('flipped');
+            element.textContent = element.dataset.value;
+            flippedCards.push({ index, element });
+            
+            if (flippedCards.length === 2) {
+                memoryAttempts++;
+                setTimeout(checkMemoryMatch, 1000);
+            }
+        }
+
+        function checkMemoryMatch() {
+            const [card1, card2] = flippedCards;
+            
+            if (card1.element.dataset.value === card2.element.dataset.value) {
+                // Match found
+                card1.element.classList.add('matched');
+                card2.element.classList.add('matched');
+                memoryScore++;
+                
+                if (memoryScore === 10) {
+                    setTimeout(showMemoryFinal, 500);
+                }
+            } else {
+                // No match
+                card1.element.classList.remove('flipped');
+                card2.element.classList.remove('flipped');
+                card1.element.textContent = '?';
+                card2.element.textContent = '?';
+            }
+            
+            flippedCards = [];
+            updateMemoryScore();
+        }
+
+        function updateMemoryScore() {
+            document.getElementById('memory-score').textContent = memoryScore;
+            document.getElementById('memory-attempts').textContent = memoryAttempts;
+        }
+
+        function showMemoryFinal() {
+            document.getElementById('memory-final').innerHTML = `
+                <div class="final-score">
+                    <h2>🎉 Memory Game Complete! 🎉</h2>
+                    <p>Pairs Found: ${memoryScore}/10</p>
+                    <p>Total Attempts: ${memoryAttempts}</p>
+                    <p>${memoryAttempts <= 15 ? 'Excellent memory!' : memoryAttempts <= 25 ? 'Good job!' : 'Keep practicing!'}</p>
+                </div>
+            `;
+            document.getElementById('memory-final').style.display = 'block';
+        }
+
+        // Allow Enter key for word scramble
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('word-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && !this.disabled) {
+                    checkScrambleAnswer();
+                }
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'993a195bd638b115',t:'MTc2MTMxNTQ2MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
